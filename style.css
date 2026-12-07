@@ -111,6 +111,13 @@ header{background:rgba(18,18,17,.92);box-shadow:none}
   align-items:start;
 }
 .build-notes > p:first-child{margin-top:0}
+@media (prefers-reduced-motion:no-preference) {
+  html[data-motion=on] .build-notes[data-reveal=waiting] .project-word{opacity:0}
+  html[data-motion=on] .build-notes[data-reveal=playing] .project-word{
+    animation:project-word-in 150ms ease-out var(--word-delay) backwards;
+  }
+}
+@keyframes project-word-in{from{opacity:0}to{opacity:1}}
 @media (max-width:700px) {
   .inline-build:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
   .build-notes{overflow-wrap:anywhere}
