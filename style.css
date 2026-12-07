@@ -104,14 +104,16 @@ header{background:rgba(18,18,17,.92);box-shadow:none}
 .inline-build .project-preview{max-width:880px;margin:0 0 24px}
 .inline-build p,.inline-build li{max-width:72ch;line-height:1.65;color:var(--muted)}
 .inline-build h4{font-size:18px;margin:24px 0 12px}
-@media (min-width:960px) {
-  .inline-build:not([hidden]) {
-    display:grid;
-    grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
-    gap:clamp(24px,3.5vw,56px);
-    align-items:start;
-  }
-  .build-notes h4:first-child{margin-top:0}
+.inline-build:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  gap:clamp(12px,3.5vw,56px);
+  align-items:start;
+}
+.build-notes > p:first-child{margin-top:0}
+@media (max-width:700px) {
+  .inline-build:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+  .build-notes{overflow-wrap:anywhere}
 }
 .inline-build ul{padding-left:20px}.inline-build li+li{margin-top:8px}
 .build-metrics{display:flex;flex-wrap:wrap;gap:16px 32px;margin:0 0 12px}
