@@ -26,6 +26,9 @@ for (const panel of document.querySelectorAll('.inline-build')) {
     fragment.append(word);
    }
    field.replaceChildren(fragment);
+   if (field.matches('li')) {
+    field.style.setProperty('--bullet-delay', field.firstElementChild.style.getPropertyValue('--word-delay'));
+   }
   }
   wordsReady = true;
  }
